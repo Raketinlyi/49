@@ -28,17 +28,63 @@ const isConnectorBusyError = (error: unknown): boolean => {
   );
 };
 
+const isIndexedDbError = (error: unknown): boolean => {
+  const message = String((error as { message?: string })?.message ?? '').toLowerCase();
+  return (
+    message.includes('idbdatabase') ||
+    message.includes('indexeddb') ||
+    message.includes('database connection is closing')
+  );
+};
+
+const isNoInjectedConnectorError = (error: unknown): boolean => {
+  const message = String((error as { message?: string })?.message ?? '').toLowerCase();
+  return message.includes('no injected connector');
+};
+
+const isUserRejectedError = (error: unknown): boolean => {
+  const message = String((error as { message?: string })?.message ?? '').toLowerCase();
+  return (
+    message.includes('user rejected') ||
+    message.includes('rejected the request') ||
+    message.includes('denied the request')
+  );
+};
+
+const hasInjectedProvider = (): boolean => {
+  if (typeof window === 'undefined') return false;
+  return typeof (window as Window & { ethereum?: unknown }).ethereum !== 'undefined';
+};
+
+const isLikelyMobileUa = (): boolean => {
+  if (typeof navigator === 'undefined') return false;
+  const ua = navigator.userAgent || '';
+  return /android|iphone|ipod|mobile|telegram/i.test(ua);
+};
+
 export async function connectWalletWithFallback({
   isMobile,
   connectors,
   connectAsync,
   disconnectAsync,
 }: ConnectFlowOptions): Promise<ConnectFlowResult> {
+  const treatAsMobile = isMobile || isLikelyMobileUa();
+  if (treatAsMobile && !hasInjectedProvider()) {
+    openMobileWalletDeepLinks();
+    return { ok: false, fallback: 'deeplink' };
+  }
+
   try {
     await connectInjected(connectors, connectAsync, disconnectAsync);
     return { ok: true, fallback: 'none' };
   } catch (error) {
-    if (isMobile && isConnectorBusyError(error)) {
+    if (
+      treatAsMobile &&
+      !isUserRejectedError(error) &&
+      (isConnectorBusyError(error) ||
+        isIndexedDbError(error) ||
+        isNoInjectedConnectorError(error))
+    ) {
       openMobileWalletDeepLinks();
       return { ok: false, fallback: 'deeplink' };
     }

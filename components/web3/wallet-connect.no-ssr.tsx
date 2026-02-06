@@ -182,7 +182,9 @@ function WalletConnectInner({ onOpenSwapModal: onOpenSwapModalProp }: { onOpenSw
     if (openingRef.current) return; // prevent double-open causing Lit re-schedule warnings
     openingRef.current = true;
     try {
-      if (isMobile) {
+      const isMobileNow =
+        isMobile || (typeof window !== 'undefined' && window.innerWidth < 768);
+      if (isMobileNow) {
         const result = await connectWalletWithFallback({
           isMobile: true,
           connectors,

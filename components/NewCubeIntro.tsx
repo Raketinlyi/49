@@ -254,6 +254,17 @@ export function NewCubeIntro({
         delay: 0.25 + (i % 4) * 0.08,
       },
     }),
+    float: (i: number) => ({
+      x: [0, i % 2 === 0 ? -4 : 4, 0],
+      y: [0, i % 3 === 0 ? -4 : 4, 0],
+      transition: {
+        duration: 4.6 + (i % 3) * 0.5,
+        repeat: Infinity,
+        repeatType: 'mirror',
+        ease: 'easeInOut',
+        delay: 0.5 + (i % 5) * 0.1,
+      },
+    }),
     exit: {
       opacity: 0,
       y: -5,
@@ -963,8 +974,8 @@ export function NewCubeIntro({
                               const nearRight = clusterX > halfW - edgePad;
                               const bubblePosClass = isMobile
                                 ? i % 2 === 0
-                                  ? 'left-full ml-6'
-                                  : 'right-full mr-6'
+                                  ? 'left-full ml-8'
+                                  : 'right-full mr-2'
                                 : nearLeft
                                   ? 'left-0 translate-x-0 ml-2'
                                   : nearRight
@@ -982,9 +993,9 @@ export function NewCubeIntro({
                                   custom={i}
                                   variants={dialogContainerVariants}
                                   initial='hidden'
-                                  animate='visible'
+                                  animate={isMobile ? ['visible', 'float'] : 'visible'}
                                   exit='exit'
-                                  className={`absolute ${i % 2 === 0 ? '-top-20' : '-bottom-20'} ${bubblePosClass} max-w-[200px] ${isMobile ? 'text-[8px] px-1.5 py-0.5' : 'text-[10px] md:text-xs px-2.5 py-1.5'} text-rose-100 bg-gray-950/95 ${isMobile ? 'backdrop-blur-none' : 'backdrop-blur-sm'} rounded-lg border border-rose-400/60 shadow-[0_0_20px_rgba(244,63,94,.35)] z-[300]`}
+                                  className={`absolute ${i % 2 === 0 ? '-top-20' : '-bottom-20'} ${bubblePosClass} ${isMobile ? 'max-w-[45vw] text-[8px] px-1.5 py-0.5 leading-tight' : 'max-w-[200px] text-[10px] md:text-xs px-2.5 py-1.5'} text-rose-100 bg-gray-950/95 ${isMobile ? 'backdrop-blur-none' : 'backdrop-blur-sm'} rounded-lg border border-rose-400/60 shadow-[0_0_20px_rgba(244,63,94,.35)] z-[300]`}
                                 >
                                   <motion.span
                                     variants={dialogTextVariants}
@@ -1125,18 +1136,20 @@ export function NewCubeIntro({
                             }
                           }
 
-                          const show = (phase === 'takeover' || phase === 'settled') && shouldShow;
+                          const show =
+                            (phase === 'takeover' || phase === 'settled') &&
+                            shouldShow;
                           const edgePad = 140;
                           const nearLeft = xFinal < -sceneSize.w / 2 + edgePad;
                           const nearRight = xFinal > sceneSize.w / 2 - edgePad;
                           const bubblePosClass = isMobile
                             ? nearRight
-                              ? 'right-full mr-4'
+                              ? 'right-full mr-2'
                               : nearLeft
-                                ? 'left-full ml-4'
+                                ? 'left-full ml-8'
                                 : i % 2 === 0
-                                  ? 'left-full ml-4'
-                                  : 'right-full mr-4'
+                                  ? 'left-full ml-8'
+                                  : 'right-full mr-2'
                             : nearLeft
                               ? 'left-0 translate-x-0 ml-2'
                               : nearRight
@@ -1152,9 +1165,9 @@ export function NewCubeIntro({
                               custom={i}
                               variants={dialogContainerVariants}
                               initial='hidden'
-                              animate='visible'
+                              animate={isMobile ? ['visible', 'float'] : 'visible'}
                               exit='exit'
-                              className={`absolute ${i % 2 === 0 ? '-top-20' : '-bottom-20'} ${bubblePosClass} max-w-[200px] ${isMobile ? 'text-[8px] px-1.5 py-0.5' : 'text-[10px] md:text-xs px-2.5 py-1.5'} text-rose-100 bg-gray-950/95 ${isMobile ? 'backdrop-blur-none' : 'backdrop-blur-sm'} rounded-lg border border-rose-400/60 shadow-[0_0_20px_rgba(244,63,94,.35)] z-[300]`}
+                              className={`absolute ${i % 2 === 0 ? '-top-20' : '-bottom-20'} ${bubblePosClass} ${isMobile ? 'max-w-[45vw] text-[8px] px-1.5 py-0.5 leading-tight' : 'max-w-[200px] text-[10px] md:text-xs px-2.5 py-1.5'} text-rose-100 bg-gray-950/95 ${isMobile ? 'backdrop-blur-none' : 'backdrop-blur-sm'} rounded-lg border border-rose-400/60 shadow-[0_0_20px_rgba(244,63,94,.35)] z-[300]`}
                             >
                               <motion.span variants={dialogTextVariants} animate='calm' style={{ display: 'inline-block' }}>
                                 {labelText}
