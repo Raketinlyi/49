@@ -973,9 +973,7 @@ export function NewCubeIntro({
                               const nearLeft = clusterX < -halfW + edgePad;
                               const nearRight = clusterX > halfW - edgePad;
                               const bubblePosClass = isMobile
-                                ? i % 2 === 0
-                                  ? 'left-full ml-8'
-                                  : 'right-full mr-2'
+                                ? 'left-full ml-10 translate-x-1'
                                 : nearLeft
                                   ? 'left-0 translate-x-0 ml-2'
                                   : nearRight
@@ -1143,13 +1141,7 @@ export function NewCubeIntro({
                           const nearLeft = xFinal < -sceneSize.w / 2 + edgePad;
                           const nearRight = xFinal > sceneSize.w / 2 - edgePad;
                           const bubblePosClass = isMobile
-                            ? nearRight
-                              ? 'right-full mr-2'
-                              : nearLeft
-                                ? 'left-full ml-8'
-                                : i % 2 === 0
-                                  ? 'left-full ml-8'
-                                  : 'right-full mr-2'
+                            ? 'left-full ml-10 translate-x-1'
                             : nearLeft
                               ? 'left-0 translate-x-0 ml-2'
                               : nearRight
