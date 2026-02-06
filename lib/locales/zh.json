@@ -343,6 +343,7 @@
     ]
   },
   "wallet": {
+    "choose": "选择钱包",
     "connect": "连接钱包",
     "connecting": "连接中…",
     "copyAddress": "复制地址",

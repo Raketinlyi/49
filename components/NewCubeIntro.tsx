@@ -305,6 +305,12 @@ export function NewCubeIntro({
       return s ?? '/images/mon1.png';
     });
 
+  const shouldShowMobileBubble = (index: number, total: number) => {
+    if (!isMobile) return true;
+    if (total <= 4) return true;
+    return index < 4;
+  };
+
   // MOBILE: 5 old cubes, 5 new cubes in a row (small)
   // DESKTOP: 6 left + 5 right = 11 new cubes
   const mobileOldCount = 5;
@@ -939,7 +945,9 @@ export function NewCubeIntro({
                 phase === 'takeover'
                   ? panicText[i % panicText.length]
                   : oldDialog[i % oldDialog.length];
-              const showLabel = phase === 'intro' || phase === 'takeover';
+              const showLabel =
+                (phase === 'intro' || phase === 'takeover') &&
+                shouldShowMobileBubble(i, total);
 
               return (
                 <motion.div
@@ -969,16 +977,36 @@ export function NewCubeIntro({
                         <AnimatePresence>
                           {showLabel &&
                             (() => {
-                              const edgePad = 140;
+                              const edgePad = isMobile ? 60 : 140;
                               const nearLeft = clusterX < -halfW + edgePad;
                               const nearRight = clusterX > halfW - edgePad;
+                              const isBottom = i % 2 === 1;
                               const bubblePosClass = isMobile
-                                ? 'left-full ml-10 translate-x-1'
+                                ? 'left-1/2 -translate-x-1/2'
                                 : nearLeft
                                   ? 'left-0 translate-x-0 ml-2'
                                   : nearRight
                                     ? 'right-0 translate-x-0 mr-2'
                                     : 'left-1/2 -translate-x-1/2';
+                              const mobileNudgeClass = isMobile
+                                ? i === 0
+                                  ? '-ml-6'
+                                  : i === 1
+                                    ? '-ml-2'
+                                    : i === 2
+                                      ? 'ml-2'
+                                      : i === 3
+                                        ? 'ml-6'
+                                        : ''
+                                : '';
+                              const bubbleVerticalClass = isMobile
+                                ? isBottom
+                                  ? '-bottom-24'
+                                  : '-top-20'
+                                : isBottom
+                                  ? '-bottom-20'
+                                  : '-top-20';
+                              const mobileWidthClass = isMobile ? 'max-w-[120px]' : '';
                               const arrowPosClass = isMobile
                                 ? 'left-1/2 -translate-x-1/2'
                                 : nearLeft
@@ -993,7 +1021,7 @@ export function NewCubeIntro({
                                   initial='hidden'
                                   animate={isMobile ? ['visible', 'float'] : 'visible'}
                                   exit='exit'
-                                  className={`absolute ${i % 2 === 0 ? '-top-20' : '-bottom-20'} ${bubblePosClass} ${isMobile ? 'max-w-[45vw] text-[8px] px-1.5 py-0.5 leading-tight' : 'max-w-[200px] text-[10px] md:text-xs px-2.5 py-1.5'} text-rose-100 bg-gray-950/95 ${isMobile ? 'backdrop-blur-none' : 'backdrop-blur-sm'} rounded-lg border border-rose-400/60 shadow-[0_0_20px_rgba(244,63,94,.35)] z-[300]`}
+                                  className={`absolute ${bubbleVerticalClass} ${bubblePosClass} ${mobileNudgeClass} ${isMobile ? `${mobileWidthClass} text-[8px] px-1.5 py-0.5 leading-tight` : 'max-w-[200px] text-[10px] md:text-xs px-2.5 py-1.5'} text-rose-100 bg-gray-950/95 ${isMobile ? 'backdrop-blur-none' : 'backdrop-blur-sm'} rounded-lg border border-rose-400/60 shadow-[0_0_20px_rgba(244,63,94,.35)] z-[300]`}
                                 >
                                   <motion.span
                                     variants={dialogTextVariants}
@@ -1136,17 +1164,38 @@ export function NewCubeIntro({
 
                           const show =
                             (phase === 'takeover' || phase === 'settled') &&
-                            shouldShow;
-                          const edgePad = 140;
+                            shouldShow &&
+                            shouldShowMobileBubble(i, totalNewCubes);
+                          const edgePad = isMobile ? 60 : 140;
                           const nearLeft = xFinal < -sceneSize.w / 2 + edgePad;
                           const nearRight = xFinal > sceneSize.w / 2 - edgePad;
+                          const isBottom = i % 2 === 1;
                           const bubblePosClass = isMobile
-                            ? 'left-full ml-10 translate-x-1'
+                            ? 'left-1/2 -translate-x-1/2'
                             : nearLeft
                               ? 'left-0 translate-x-0 ml-2'
                               : nearRight
                                 ? 'right-0 translate-x-0 mr-2'
                                 : 'left-1/2 -translate-x-1/2';
+                          const mobileNudgeClass = isMobile
+                            ? i === 0
+                              ? '-ml-6'
+                              : i === 1
+                                ? '-ml-2'
+                                : i === 2
+                                  ? 'ml-2'
+                                  : i === 3
+                                    ? 'ml-6'
+                                    : ''
+                            : '';
+                          const bubbleVerticalClass = isMobile
+                            ? isBottom
+                              ? '-bottom-24'
+                              : '-top-20'
+                            : isBottom
+                              ? '-bottom-20'
+                              : '-top-20';
+                          const mobileWidthClass = isMobile ? 'max-w-[120px]' : '';
                           const arrowPosClass = isMobile
                             ? 'left-1/2 -translate-x-1/2'
                             : nearLeft ? 'left-3 -translate-x-0' : nearRight ? 'right-3' : 'left-1/2 -translate-x-1/2';
@@ -1159,7 +1208,7 @@ export function NewCubeIntro({
                               initial='hidden'
                               animate={isMobile ? ['visible', 'float'] : 'visible'}
                               exit='exit'
-                              className={`absolute ${i % 2 === 0 ? '-top-20' : '-bottom-20'} ${bubblePosClass} ${isMobile ? 'max-w-[45vw] text-[8px] px-1.5 py-0.5 leading-tight' : 'max-w-[200px] text-[10px] md:text-xs px-2.5 py-1.5'} text-rose-100 bg-gray-950/95 ${isMobile ? 'backdrop-blur-none' : 'backdrop-blur-sm'} rounded-lg border border-rose-400/60 shadow-[0_0_20px_rgba(244,63,94,.35)] z-[300]`}
+                              className={`absolute ${bubbleVerticalClass} ${bubblePosClass} ${mobileNudgeClass} ${isMobile ? `${mobileWidthClass} text-[8px] px-1.5 py-0.5 leading-tight` : 'max-w-[200px] text-[10px] md:text-xs px-2.5 py-1.5'} text-rose-100 bg-gray-950/95 ${isMobile ? 'backdrop-blur-none' : 'backdrop-blur-sm'} rounded-lg border border-rose-400/60 shadow-[0_0_20px_rgba(244,63,94,.35)] z-[300]`}
                             >
                               <motion.span variants={dialogTextVariants} animate='calm' style={{ display: 'inline-block' }}>
                                 {labelText}

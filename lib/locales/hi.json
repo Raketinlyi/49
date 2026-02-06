@@ -513,6 +513,11 @@
       "secure": "अपने जोखिम पर सुरक्षित रूप से ट्रेड करें। Monad नेटवर्क अभी अपने पहले चरण में है।"
     }
   },
+  "wallet": {
+    "connect": "वॉलेट कनेक्ट करें",
+    "connecting": "कनेक्ट हो रहा है…",
+    "choose": "वॉलेट चुनें"
+  },
   "userNFTs": {
     "title": "Your NFTs",
     "connectToView": "Connect your wallet to view your CrazyOctagon NFTs",

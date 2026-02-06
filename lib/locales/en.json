@@ -478,6 +478,7 @@
   "wallet": {
     "connect": "Connect Wallet",
     "connecting": "Connecting…",
+    "choose": "Choose Wallet",
     "copyAddress": "Copy Address",
     "copied": "Copied!",
     "openExplorer": "Open in Explorer",
